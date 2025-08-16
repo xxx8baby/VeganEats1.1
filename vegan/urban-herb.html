@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Herb – Vegan Eats</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <div class="logo-circle">V</div>
+    <span>VeganEats</span>
+  </div>
+  <div class="search-bar">
+    <input type="text" placeholder="Search dishes...">
+    <i class="fas fa-search"></i>
+  </div>
+  <div class="header-actions">
+    <div class="location"><i class="fas fa-map-marker-alt"></i> Deliver to</div>
+    <a href="cart.html" class="icon"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></a>
+    <a href="profile.html" class="icon"><i class="fas fa-user"></i></a>
+  </div>
+</header>
+
+<section class="hero" style="height:250px; background:url('images/yoav-aziz-AiHJiRCwB3w-unsplash.jpg') center/cover no-repeat;">
+  <div class="hero-overlay"></div>
+  <div class="hero-text">
+    <h1>Urban Herb</h1>
+    <p>Flavor-packed vegan fusion</p>
+  </div>
+</section>
+
+<section class="restaurants">
+  <h2>Our Dishes</h2>
+  <div class="restaurant-grid">
+    <div class="restaurant-card">
+      <img src="images/kim-sung-jin-zPMm1DN8evs-unsplash.jpg" alt="Tofu Stir Fry">
+      <h3>Spicy Tofu Stir Fry</h3>
+      <p>$9.29</p>
+      <button onclick="addToCart('Spicy Tofu Stir Fry', 9.29, 'images/kim-sung-jin-zPMm1DN8evs-unsplash.jpg')">
+  Add to Cart
+</button>
+
+    </div>
+    <div class="restaurant-card">
+      <img src="images/maria-shkliaeva-v20iAW34n3g-unsplash.jpg" alt="Vegan Sushi">
+      <h3>Avocado Vegan Sushi</h3>
+      <p>$12.49</p>
+      <button onclick="addToCart('Avocado Vegan Sushi', 12.49, 'images/maria-shkliaeva-v20iAW34n3g-unsplash.jpg')">
+  Add to Cart
+</button>
+
+    </div>
+    <div class="restaurant-card">
+      <img src="images/fotografia-de-alimentos-R9qVsuJ44vw-unsplash.jpg" alt="Falafel Bowl">
+      <h3>Mediterranean Falafel Bowl</h3>
+      <p>$10.99</p>
+      <button onclick="addToCart('Mediterranean Falafel Bowl', 10.99, 'images/fotografia-de-alimentos-R9qVsuJ44vw-unsplash.jpg')">
+  Add to Cart
+</button>
+
+    </div>
+    <div class="restaurant-card">
+      <img src="images/vegan-smoky-jackfruit-tacos-500x500.jpg" alt="Vegan Tacos">
+      <h3>Smoky Jackfruit Tacos</h3>
+      <p>$8.79</p>
+      <button onclick="addToCart('Smoky Jackfruit Tacos', 8.79, 'images/vegan-smoky-jackfruit-tacos-500x500.jpg')">
+  Add to Cart
+</button>
+
+    </div>
+    <div class="restaurant-card">
+      <img src="images/vegan-pad-thai-1000x1500.jpg" alt="Pad Thai">
+      <h3>Vegan Pad Thai</h3>
+      <p>$11.29</p>
+      <button onclick="addToCart('Vegan Pad Thai', 11.29, 'images/vegan-pad-thai-1000x1500.jpg')">
+  Add to Cart
+</button>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Vegan Eats. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+function addToCart(name, price, image) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  
+  let existingItem = cart.find(item => item.name === name);
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    cart.push({ name, price, image, quantity: 1 });
+  }
+
+  localStorage.setItem('cart', JSON.stringify(cart));
+
+  alert(`${name} added to your cart!`);
+}
+</script>
+
+</body>
+</html>

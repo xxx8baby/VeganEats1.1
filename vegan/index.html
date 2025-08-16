@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vegan Eats - Sign In</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(to bottom right, #6dbf73, #a3d7a5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .signin-container {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      width: 350px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    .signin-container h2 {
+      color: #2f5d3d;
+      margin-bottom: 1rem;
+    }
+    input {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    button {
+      width: 100%;
+      padding: 0.8rem;
+      background: #2f5d3d;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    button:hover {
+      background: #246c3d;
+    }
+  </style>
+</head>
+<body>
+  <div class="signin-container">
+    <h2>Sign In</h2>
+    <input type="tel" id="phone" placeholder="Enter your phone number" required>
+    <input type="text" id="location" placeholder="Enter your location" required>
+    <button onclick="signIn()">Sign In</button>
+  </div>
+
+  <script>
+    function signIn() {
+      const phone = document.getElementById("phone").value.trim();
+      const location = document.getElementById("location").value.trim();
+
+      if (!phone || !location) {
+        alert("Please fill in both fields.");
+        return;
+      }
+
+      // Save details in localStorage
+      localStorage.setItem("userPhone", phone);
+      localStorage.setItem("userLocation", location);
+
+      alert("Signed in successfully!");
+      window.location.href = "home.html"; // Go back to homepage
+    }
+  </script>
+</body>
+</html>
+

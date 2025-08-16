@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vegan Eats</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-circle">V</div>
+    <span>VeganEats</span>
+  </div>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search restaurants...">
+    <i class="fas fa-search"></i>
+  </div>
+  <div class="header-actions">
+    <div class="location">
+      <i class="fas fa-map-marker-alt"></i> <span id="locationText">Deliver to</span>
+    </div>
+    <a href="cart.html" class="icon">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </a>
+    <a href="profile.html" class="icon"><i class="fas fa-user"></i></a>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-text">
+    <h1>Delicious Vegan Food</h1>
+    <p>Plant-based delivery to your door</p>
+    <a href="#" class="btn" id="orderBtn">Order Now</a>
+  </div>
+</section>
+
+<!-- Restaurants -->
+<section class="restaurants">
+  <h2>Restaurants near you</h2>
+  <p>3 restaurants available</p>
+  <div class="restaurant-grid">
+    <div class="restaurant-card">
+      <span class="tag">Vegan</span>
+      <img src="images/monika-grabkowska-lpaJzSsIFGw-unsplash.jpg" alt="Vegan Dish">
+      <h3>Green Bowl</h3>
+      <a href="green-bowl.html" class="btn">View Menu<button">order</button></a>
+      
+    </div>
+    <div class="restaurant-card">
+      <span class="tag">Vegan</span>
+      <img src="images/shannon-nickerson-Qc2ePRQhV5c-unsplash.jpg" alt="Vegan Burger">
+      <h3>Pure Veggie</h3>
+      <a href="pure-veggie.html" class="btn">View Menu<button">order</button></a>
+    </div>
+    <div class="restaurant-card">
+      <span class="tag">Vegan</span>
+      <img src="images/yoav-aziz-AiHJiRCwB3w-unsplash.jpg" alt="Vegan Sushi">
+      <h3>Urban Herb</h3>
+      <a href="urban-herb.html" class="btn">View Menu<button">order</button></a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025 Vegan Eats. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

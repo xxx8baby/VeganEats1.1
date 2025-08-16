@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Bowl – Vegan Eats</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-circle">V</div>
+    <span>VeganEats</span>
+  </div>
+  <div class="search-bar">
+    <input type="text" placeholder="Search dishes...">
+    <i class="fas fa-search"></i>
+  </div>
+  <div class="header-actions">
+    <div class="location">
+      <i class="fas fa-map-marker-alt"></i> Deliver to
+    </div>
+    <a href="cart.html" class="icon">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </a>
+    <a href="profile.html" class="icon"><i class="fas fa-user"></i></a>
+  </div>
+</header>
+
+<!-- Restaurant Hero -->
+<section class="hero" style="height:250px; background:url('images/victoria-shes-4MEL9XS-3JQ-unsplash.jpg') center/cover no-repeat;">
+  <div class="hero-overlay"></div>
+  <div class="hero-text">
+    <h1>Green Bowl</h1>
+    <p>Fresh, healthy, plant-based meals</p>
+  </div>
+</section>
+
+<!-- Menu Items -->
+<section class="restaurants">
+  <h2>Our Dishes</h2>
+  <div class="restaurant-grid">
+    <div class="restaurant-card">
+      <img src="images/nrd-9gXaXX2UAz8-unsplash.jpg" alt="Quinoa Salad">
+      <h3>Quinoa Power Salad</h3>
+      <p>$9.99</p>
+      <button onclick="addToCart('Quinoa Power Salad', 9.99, 'images/nrd-9gXaXX2UAz8-unsplash.jpg')">
+  Add to Cart
+</button>
+
+    </div>
+    <div class="restaurant-card">
+      <img src="images/likemeat-3sgNkN4wRWI-unsplash.jpg" alt="Vegan Wrap">
+      <h3>Vegan Protein Wrap</h3>
+      <p>$8.49</p>
+      <button onclick="addToCart('Vegan Protein Wrap', 8.49, 'images/likemeat-3sgNkN4wRWI-unsplash.jpg')">
+  Add to Cart
+</button>
+
+    </div>
+    <div class="restaurant-card">
+      <img src="images/jason-leung-362eneNWy40-unsplash.jpg" alt="Smoothie Bowl">
+      <h3>Berry Bliss Smoothie Bowl</h3>
+      <p>$7.99</p>
+      <button onclick="addToCart('Berry Bliss Smoothie Bowl', 7.99, 'images/jason-leung-362eneNWy40-unsplash.jpg')">
+  Add to Cart
+</button>
+
+    </div>
+    <div class="restaurant-card">
+      <img src="images/maria-shkliaeva-v20iAW34n3g-unsplash.jpg" alt="Avocado Toast">
+      <h3>Avocado Toast Deluxe</h3>
+      <p>$6.99</p>
+      <button onclick="addToCart('Avocado Toast Deluxe', 6.99, 'images/maria-shkliaeva-v20iAW34n3g-unsplash.jpg')">
+  Add to Cart
+</button>
+
+
+    </div>
+    <div class="restaurant-card">
+      <img src="images/Thai-Coconut-Chickpea-Curry-00-735x735.jpg" alt="Vegan Curry">
+      <h3>Chickpea Coconut Curry</h3>
+      <p>$10.49</p>
+      <button onclick="addToCart('Chickpea Coconut Curry', 10.49, 'images/Thai-Coconut-Chickpea-Curry-00-735x735.jpg')">
+  Add to Cart
+</button>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025 Vegan Eats. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+function addToCart(name, price, image) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  
+  let existingItem = cart.find(item => item.name === name);
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    cart.push({ name, price, image, quantity: 1 });
+  }
+
+  localStorage.setItem('cart', JSON.stringify(cart));
+
+  alert(`${name} added to your cart!`);
+}
+</script>
+
+</body>
+</html>

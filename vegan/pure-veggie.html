@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pure Veggie – Vegan Eats</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <div class="logo-circle">V</div>
+    <span>VeganEats</span>
+  </div>
+  <div class="search-bar">
+    <input type="text" placeholder="Search dishes...">
+    <i class="fas fa-search"></i>
+  </div>
+  <div class="header-actions">
+    <div class="location"><i class="fas fa-map-marker-alt"></i> Deliver to</div>
+    <a href="cart.html" class="icon"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></a>
+    <a href="profile.html" class="icon"><i class="fas fa-user"></i></a>
+  </div>
+</header>
+
+<section class="hero" style="height:250px; background:url('images/shannon-nickerson-Qc2ePRQhV5c-unsplash.jpg') center/cover no-repeat;">
+  <div class="hero-overlay"></div>
+  <div class="hero-text">
+    <h1>Pure Veggie</h1>
+    <p>Wholesome plant-based comfort food</p>
+  </div>
+</section>
+
+<section class="restaurants">
+  <h2>Our Dishes</h2>
+  <div class="restaurant-grid">
+    <div class="restaurant-card">
+      <img src="images/Lentil-soup1.jpg" alt="Lentil Soup">
+      <h3>Hearty Lentil Soup</h3>
+      <p>$7.99</p>
+      <button onclick="addToCart('Hearty Lentil Soup', 7.99, 'images/Lentil-soup1.jpg')">
+  Add to Cart
+</button>
+
+    </div>
+    <div class="restaurant-card">
+      <img src="images/Homemade-Mushroom-Veggie-Burger-Recipe-1200.jpg" alt="Veggie Burger">
+      <h3>Classic Veggie Burger</h3>
+      <p>$9.49</p>
+      <button onclick="addToCart('Classic Veggie Burger', 9.49, 'images/Homemade-Mushroom-Veggie-Burger-Recipe-1200.jpg')">
+  Add to Cart
+</button>
+
+    </div>
+    <div class="restaurant-card">
+      <img src="images/quinoa-stuffed-peppers-2238585-08-43c24df24a3e4aa8991d22337e1ded40.jpg" alt="Stuffed Peppers">
+      <h3>Quinoa Stuffed Peppers</h3>
+      <p>$8.99</p>
+      <button onclick="addToCart('Quinoa Stuffed Peppers', 8.99, 'images/quinoa-stuffed-peppers-2238585-08-43c24df24a3e4aa8991d22337e1ded40.jpg')">
+  Add to Cart
+</button>
+
+    </div>
+    <div class="restaurant-card">
+      <img src="images/DP-Pasta-Primaverarex-jklh-mediumSquareAt3X.jpg" alt="Pasta Primavera">
+      <h3>Pasta Primavera</h3>
+      <p>$10.49</p>
+      <button onclick="addToCart('Pasta Primavera', 10.49, 'images/DP-Pasta-Primaverarex-jklh-mediumSquareAt3X.jpg')">
+  Add to Cart
+</button>
+
+    </div>
+    <div class="restaurant-card">
+      <img src="images/VeganMargherita1_600x.webp" alt="Vegan Pizza">
+      <h3>Margherita Vegan Pizza</h3>
+      <p>$11.99</p>
+      <button onclick="addToCart('Margherita Vegan Pizza', 11.99, 'images/VeganMargherita1_600x.webp')">
+  Add to Cart
+</button>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Vegan Eats. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+function addToCart(name, price, image) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  
+  let existingItem = cart.find(item => item.name === name);
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    cart.push({ name, price, image, quantity: 1 });
+  }
+
+  localStorage.setItem('cart', JSON.stringify(cart));
+
+  alert(`${name} added to your cart!`);
+}
+</script>
+
+</body>
+</html>
